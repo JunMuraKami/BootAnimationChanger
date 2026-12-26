@@ -32,7 +32,6 @@ To go back, tap **Use stock** or remove the module. Removing the module also rem
 ## Good to know
 
 - The app is added as a system app by the module, so **it does not go through Google Play Protect's install-time check**. The full source is in this repository.
-- Because it is a system app, it also appears in work profiles.
 - The app uses root only to apply, restore and test the animation and to reboot.
 - On ColorOS-based ROMs, the first line of `desc.txt` is rewritten when applied so that the position and speed are correct. The imported file is not changed.
 
@@ -57,10 +56,6 @@ python build/build.py
 ```
 
 A signing key is created on the first build. Neither file is in this repository.
-
-## Authors
-
-JunMuraKami and Claude Opus 5.6 (Anthropic)
 
 ## License
 
