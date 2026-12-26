@@ -1,0 +1,6 @@
+id=org.bootanimationchanger
+name=BootAnimationChanger
+version=v1.9
+versionCode=10
+author=JunMuraKami, Claude Opus 5.6
+description=Choose the boot animation from a bootanimation or .mtz file with the bundled app. System files are not modified.

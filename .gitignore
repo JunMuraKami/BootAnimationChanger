@@ -1,0 +1,8 @@
+# Signing key: never publish
+build/changer.jks
+build/key.pass
+*.jks
+*.keystore
+# Build output (published in Releases)
+build/out/
+BootAnimationChanger_v*.zip
