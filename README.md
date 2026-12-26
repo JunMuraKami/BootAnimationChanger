@@ -29,7 +29,7 @@ No animations are included. Use files you have the right to use.
 
 To go back, tap **Use stock** or remove the module. Removing the module also removes the app.
 
-## Good to know
+## Notes
 
 - The app is added as a system app by the module, so **it does not go through Google Play Protect's install-time check**. The full source is in this repository.
 - The app uses root only to apply, restore and test the animation and to reboot.
