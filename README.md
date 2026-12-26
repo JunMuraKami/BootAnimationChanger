@@ -14,7 +14,7 @@ No animations are included. Use files you have the right to use.
 ## Requirements
 
 - Android 10 or later
-- Magisk 20.4+ or KernelSU (KernelSU needs a metamodule that mounts `system`, such as Hybrid Mount)
+- Magisk 20.4+ or KernelSU
 - A stock boot animation in one of these places:
   - `/product/media/bootanimation.zip`
   - `/system/media/bootanimation.zip`
@@ -24,6 +24,7 @@ No animations are included. Use files you have the right to use.
 ## Install
 
 1. Install the module zip in your root manager and reboot. The app appears automatically.
+   - On KernelSU without a metamodule such as Hybrid Mount, the app is installed the normal way after the reboot, and Google Play Protect may show a warning. If the app is missing, tap the module's **Action** button.
 2. Allow root access for BootAnimationChanger in your superuser app. Magisk 31+ shows no prompt, and KernelSU may hide it until system apps are shown.
 3. Open the app, choose a file, and tap **Use this**.
 
@@ -31,7 +32,7 @@ To go back, tap **Use stock** or remove the module. Removing the module also rem
 
 ## Notes
 
-- The app is added as a system app by the module, so **it does not go through Google Play Protect's install-time check**. The full source is in this repository.
+- The app is normally added as a system app by the module, so **it does not go through Google Play Protect's install-time check**. The full source is in this repository.
 - The app uses root only to apply, restore and test the animation and to reboot.
 - On ColorOS-based ROMs, the first line of `desc.txt` is rewritten when applied so that the position and speed are correct. The imported file is not changed.
 
@@ -41,9 +42,10 @@ To go back, tap **Use stock** or remove the module. Removing the module also rem
 |---|---|---|
 | LineageOS 23.2 (Android 16) | Magisk alpha 31 | v1.9 |
 | ColorOS 16 port (Android 16) | KernelSU Next + Hybrid Mount | v1.9 |
+| crDroid 12.11 (Android 16) | KernelSU 3.2.0, no metamodule | v1.9 |
 | EuclidOS v3.2 (Android 16) | Magisk 30.6 | v1.8 |
 
-Not tested: APatch, official KernelSU, Android 15 and earlier, installing from recovery, and `trim.txt` animations on ColorOS. If your device does not boot normally, disable the module from safe mode or recovery.
+Not tested: APatch, Android 15 and earlier, installing from recovery, and `trim.txt` animations on ColorOS. If your device does not boot normally, disable the module from safe mode or recovery.
 
 ## Build
 

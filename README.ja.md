@@ -14,7 +14,7 @@
 ## 必要なもの
 
 - Android 10以降
-- Magisk 20.4以降、またはKernelSU（KernelSUでは、Hybrid Mountなど`system`を重ねるメタモジュールが必要です）
+- Magisk 20.4以降、またはKernelSU
 - 標準の起動アニメーションが次のどこかにあるROM
   - `/product/media/bootanimation.zip`
   - `/system/media/bootanimation.zip`
@@ -24,6 +24,7 @@
 ## 使い方
 
 1. root管理アプリでモジュールのzipを入れて、再起動します。アプリは自動で入ります。
+   - KernelSUでHybrid Mountなどのメタモジュールがない場合は、再起動後に通常の方法でアプリを入れるため、Google Playプロテクトの警告が出ることがあります。アプリが入らなかったときは、モジュールの「アクション」ボタンで入れ直せます。
 2. スーパーユーザーアプリで、BootAnimationChangerのroot権限を許可します。Magisk 31以降は確認画面が出ません。KernelSUでは、システムアプリを表示しないと一覧に出ないことがあります。
 3. アプリを開いてファイルを選び、「これを選ぶ」を押します。
 
@@ -31,7 +32,7 @@
 
 ## 注意事項
 
-- アプリはモジュールがシステムアプリとして追加するため、**Google Playプロテクトの導入時の確認を通りません**。ソースはすべてこのリポジトリにあります。
+- アプリは通常、モジュールがシステムアプリとして追加するため、**Google Playプロテクトの導入時の確認を通りません**。ソースはすべてこのリポジトリにあります。
 - rootは、アニメーションの設定・復元・試し再生と、再起動にだけ使います。
 - ColorOS系のROMでは、位置と速度が正しくなるように、設定するときに`desc.txt`の1行目を書き換えます。取り込んだファイルは変わりません。
 
@@ -41,9 +42,10 @@
 |---|---|---|
 | LineageOS 23.2（Android 16） | Magisk alpha 31 | v1.9 |
 | ColorOS 16の移植ROM（Android 16） | KernelSU Next + Hybrid Mount | v1.9 |
+| crDroid 12.11（Android 16） | KernelSU 3.2.0（メタモジュールなし） | v1.9 |
 | EuclidOS v3.2（Android 16） | Magisk 30.6 | v1.8 |
 
-未確認: APatch、本家のKernelSU、Android 15以前、リカバリーからの導入、ColorOSでの`trim.txt`付きアニメーション。正常に起動しなくなった場合は、セーフモードかリカバリーでモジュールを無効にしてください。
+未確認: APatch、Android 15以前、リカバリーからの導入、ColorOSでの`trim.txt`付きアニメーション。正常に起動しなくなった場合は、セーフモードかリカバリーでモジュールを無効にしてください。
 
 ## ビルド
 

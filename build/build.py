@@ -19,7 +19,7 @@ PW=open(R+r'\build\key.pass').read().strip()
 if not os.path.exists(K):run(J+r'\keytool.exe','-genkeypair','-keystore',K,'-storepass',PW,'-keypass',PW,'-alias','k','-keyalg','RSA','-keysize','2048','-validity','20000','-dname','CN=org.bootanimationchanger')
 run(J+r'\java.exe','-jar',BT+r'\lib\apksigner.jar','sign','--ks',K,'--ks-pass','pass:'+PW,'--out',O+r'\changer.apk',O+r'\al.apk')
 run(J+r'\java.exe','-jar',BT+r'\lib\apksigner.jar','verify','--min-sdk-version','29',O+r'\changer.apk')
-Z=R+r'\BootAnimationChanger_v1.9.zip'
+Z=R+r'\BootAnimationChanger_v1.10.zip'
 with zipfile.ZipFile(Z,'w',zipfile.ZIP_DEFLATED) as z:
     for d,_,fs in os.walk(R+r'\module'):
         for f in fs:

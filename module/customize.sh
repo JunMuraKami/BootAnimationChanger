@@ -17,7 +17,15 @@ for t in /product/media/bootanimation.zip /system/media/bootanimation.zip /oem/m
 done
 [ $n = 1 ] || say "! No stock boot animation found. It may not work on this ROM" "! 標準の起動アニメーションが見つかりません。このROMでは変わらない可能性があります"
 
-say "- The app appears automatically after the reboot" "- アプリは再起動後に自動で入ります"
+# KernelSU はメタモジュールが無いと system を重ねられず、service.sh が通常の方法でアプリを入れる
+if [ -n "$KSU" ] && [ ! -e /data/adb/metamodule ]; then
+  say "- The app is installed after the reboot" "- アプリは再起動後に入ります"
+  say "  No metamodule found: Google Play Protect may show a warning." "  メタモジュールがないため、Google Playプロテクトの警告が出ることがあります。"
+  say "  Check it and choose whether to install the app." "  内容を確認して、入れるかどうかを選んでください。"
+  say "  If the app is missing, tap this module's Action button." "  アプリが入らなかったときは、このモジュールの「アクション」ボタンで入れ直せます。"
+else
+  say "- The app appears automatically after the reboot" "- アプリは再起動後に自動で入ります"
+fi
 
 set_perm_recursive "$MODPATH" 0 0 0755 0644
 [ -f "$MODPATH/current.zip" ] && chcon u:object_r:system_file:s0 "$MODPATH/current.zip"
